@@ -149,6 +149,7 @@ export function AdminSection() {
   const [sendingTestEmail, setSendingTestEmail] = useState(false);
   const [confirmClearEmail, setConfirmClearEmail] = useState(false);
   const [emailFeedback, setEmailFeedback] = useState<EmailFeedbackState | null>(null);
+  const [backendAvailable, setBackendAvailable] = useState<boolean | null>(null);
 
   if (fatalError) {
     throw fatalError;
@@ -156,6 +157,28 @@ export function AdminSection() {
 
   const isPortfolioOwner =
     Boolean(user?.emailVerified) && user?.email === PROFILE.email;
+
+  useEffect(() => {
+    let active = true;
+    const checkBackend = async () => {
+      try {
+        const response = await fetch('/api/health');
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok || !contentType.includes('application/json')) {
+          if (active) setBackendAvailable(false);
+          return;
+        }
+        const payload = (await response.json()) as { status?: string };
+        if (active) setBackendAvailable(payload.status === 'ok');
+      } catch {
+        if (active) setBackendAvailable(false);
+      }
+    };
+    void checkBackend();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!viewingInquiry && !editingInquiry) return;
@@ -310,6 +333,15 @@ export function AdminSection() {
         body: JSON.stringify({ password }),
       });
 
+      const contentType = response.headers.get('content-type') || '';
+      if (response.status === 404 || !contentType.includes('application/json')) {
+        setBackendAvailable(false);
+        setLoginError(
+          'Express backend API is unavailable on static hosting (such as GitHub Pages). Admin authentication and Gmail OAuth require running the Node/Express server.'
+        );
+        return;
+      }
+
       const data = (await response.json()) as {
         authenticated?: boolean;
         token?: string;
@@ -321,6 +353,7 @@ export function AdminSection() {
         return;
       }
 
+      setBackendAvailable(true);
       setAdminToken(data.token);
       setPassword('');
       setActionFeedback(null);
@@ -860,6 +893,20 @@ export function AdminSection() {
                 </p>
               </div>
             </div>
+
+            {backendAvailable === false && (
+              <div
+                role="status"
+                className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 leading-relaxed space-y-1"
+              >
+                <p className="font-semibold">
+                  Static Hosting Mode (No Express Backend Detected)
+                </p>
+                <p>
+                  The portfolio, Google Sign-In, and Firestore Contact form run on static hosts like GitHub Pages, while backend Admin password login and Gmail OAuth 2.0 notifications require running the Express backend server.
+                </p>
+              </div>
+            )}
 
             <form onSubmit={(e) => void handleAdminLogin(e)} noValidate className="space-y-4">
               <div>

@@ -59,6 +59,9 @@ export const NAV_LINKS: NavItem[] = [
   { id: 'admin', label: 'Admin' },
 ];
 
+const withBase = (assetPath: string): string =>
+  `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
 export const PROFILE = {
   name: 'Golden Kumar',
   role: 'Digital Media & Journalism Student',
@@ -67,10 +70,10 @@ export const PROFILE = {
   headline: 'Telling human stories across lens, mic, and newsroom.',
   subheadline:
     'I am Golden Kumar, a Digital Media and Journalism student blending broadcast anchoring, narrative short filmmaking, podcasting, and mobile-first reporting into clear, memorable journalism.',
-  heroImage: '/src/assets/images/hero_journalist_studio_1796403713225.jpg',
+  heroImage: withBase('src/assets/images/hero_journalist_studio_1796403713225.jpg'),
   heroImageAlt:
     'Golden Kumar holding a mirrorless cinema camera inside a daylight-lit media and broadcast studio',
-  aboutImage: '/src/assets/images/about_field_reporting_1796403714578.jpg',
+  aboutImage: withBase('src/assets/images/about_field_reporting_1796403714578.jpg'),
   aboutImageAlt:
     'Journalism student reviewing newsroom notes, camera lens, and field audio recorder at a studio desk',
 };
@@ -133,7 +136,7 @@ export const HOBBIES: HobbyItem[] = [
     description:
       'Stepping outside familiar routines to experience diverse regions, local voices, and changing landscapes firsthand.',
     reflection: 'Broadens my cultural empathy and inspires authentic field reporting.',
-    image: '/src/assets/images/hobby_travelling_1796404222359.jpg',
+    image: withBase('src/assets/images/hobby_travelling_1796404222359.jpg'),
     imageAlt: 'Scenic mountain railway window view at golden hour with a vintage camera strap on the sill',
     motif: 'travel',
   },
@@ -145,7 +148,7 @@ export const HOBBIES: HobbyItem[] = [
     description:
       'Capturing natural light, portraits, and everyday moments with a prime lens to train composition and visual timing.',
     reflection: 'Sharpens my eye for framing before I ever press record on a video camera.',
-    image: '/src/assets/images/hobby_photography_1796404223658.jpg',
+    image: withBase('src/assets/images/hobby_photography_1796404223658.jpg'),
     imageAlt: 'Mirrorless rangefinder camera with 35mm prime lens beside black-and-white contact sheets',
     motif: 'camera',
   },
@@ -157,7 +160,7 @@ export const HOBBIES: HobbyItem[] = [
     description:
       'Wandering through historic neighborhoods, local markets, and quiet side streets to uncover hidden community stories.',
     reflection: 'Builds the curiosity and observational patience essential for journalism.',
-    image: '/src/assets/images/hobby_exploring_places_1796404224552.jpg',
+    image: withBase('src/assets/images/hobby_exploring_places_1796404224552.jpg'),
     imageAlt: 'Historic old-town alleyway bathed in morning sunlight with stone arches and local shops',
     motif: 'compass',
   },
@@ -169,7 +172,7 @@ export const HOBBIES: HobbyItem[] = [
     description:
       'Listening closely to acoustic melodies, vinyl records, and film scores to understand mood, tempo, and emotional pacing.',
     reflection: 'Directly guides my audio transitions, podcast beds, and edit rhythms.',
-    image: '/src/assets/images/hobby_music_1796404223298.jpg',
+    image: withBase('src/assets/images/hobby_music_1796404223298.jpg'),
     imageAlt: 'Over-ear reference headphones beside a wooden vinyl turntable and acoustic guitar in daylight',
     motif: 'music',
   },
@@ -184,7 +187,7 @@ export const INTERESTS: InterestItem[] = [
     category: 'broadcast',
     summary:
       'Commanding live and studio cameras with crisp diction, steady pacing, and adaptable audience rapport across news bulletins and live events.',
-    image: '/src/assets/images/interest_anchoring_desk_1796403714409.jpg',
+    image: withBase('src/assets/images/interest_anchoring_desk_1796403714409.jpg'),
     imageAlt: 'Modern television broadcast anchor studio desk with microphone and teleprompter',
     aspectHint: '16:9 Studio Broadcast',
     approach:
@@ -204,7 +207,7 @@ export const INTERESTS: InterestItem[] = [
     category: 'broadcast',
     summary:
       'Designing thoughtful conversations and narrative audio episodes built around deep guest research, clean mic technique, and crisp editing.',
-    image: '/src/assets/images/interest_podcast_mic_1796403714324.jpg',
+    image: withBase('src/assets/images/interest_podcast_mic_1796403714324.jpg'),
     imageAlt: 'Podcast studio desk with dynamic microphone on boom arm, headphones, and audio mixer',
     aspectHint: 'Stereo 48kHz Audio',
     approach:
@@ -224,7 +227,7 @@ export const INTERESTS: InterestItem[] = [
     category: 'cinema',
     summary:
       'Crafting high-retention 9:16 visual stories that combine punchy 3-second hooks, dynamic motion cuts, and crisp kinetic subtitles.',
-    image: '/src/assets/images/interest_reel_making_1796404224027.jpg',
+    image: withBase('src/assets/images/interest_reel_making_1796404224027.jpg'),
     imageAlt: 'Content creator filming a vertical reel using a smartphone mounted on a handheld gimbal with portable LED light',
     aspectHint: '9:16 Vertical Cut',
     approach:
@@ -244,7 +247,7 @@ export const INTERESTS: InterestItem[] = [
     category: 'cinema',
     summary:
       'Transforming tight scripts into emotionally resonant short narratives through purposeful shot lists, blocking, and atmospheric sound.',
-    image: '/src/assets/images/interest_short_film_1796404225354.jpg',
+    image: withBase('src/assets/images/interest_short_film_1796404225354.jpg'),
     imageAlt: 'Film director clapperboard slate, printed shot-list storyboard, and 35mm cinema lens on a production cart',
     aspectHint: '2.39:1 Cinema Frame',
     approach:
@@ -264,7 +267,7 @@ export const INTERESTS: InterestItem[] = [
     category: 'editorial',
     summary:
       'Reporting verified, human-centered stories built for modern digital readers using field interviews, multimedia packages, and crisp copy.',
-    image: '/src/assets/images/interest_digital_journalism_1796403716530.jpg',
+    image: withBase('src/assets/images/interest_digital_journalism_1796403716530.jpg'),
     imageAlt: 'Digital journalist desk with mirrorless camera, field recorder, notebook, and smartphone',
     aspectHint: 'Multimedia Dispatch',
     approach:

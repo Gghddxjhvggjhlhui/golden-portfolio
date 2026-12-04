@@ -302,35 +302,47 @@ export function ContactSection() {
               message: sanitized.message,
             }),
           });
-          const notifyResult = (await notifyResponse.json()) as {
-            delivered?: boolean;
-            skipped?: boolean;
-            reason?: string;
-            error?: string;
-            result?: { recipientEmail?: string };
-          };
-
-          if (notifyResponse.ok && notifyResult.delivered) {
-            setEmailNotification({
-              state: 'sent',
-              message: `Gmail alert delivered to ${
-                notifyResult.result?.recipientEmail || PROFILE.email
-              }.`,
-            });
-          } else if (notifyResponse.ok && notifyResult.skipped) {
+          const notifyContentType = notifyResponse.headers.get('content-type') || '';
+          if (
+            notifyResponse.status === 404 ||
+            !notifyContentType.includes('application/json')
+          ) {
             setEmailNotification({
               state: 'skipped',
               message:
-                notifyResult.reason ||
-                'Saved in Firestore. Admin email notifications are not configured yet.',
+                'Inquiry saved in Firestore. Automatic Gmail notifications require the Express backend server and are unavailable on static hosting (such as GitHub Pages).',
             });
           } else {
-            setEmailNotification({
-              state: 'error',
-              message:
-                notifyResult.error ||
-                'Inquiry saved in Firestore, but Gmail notification delivery failed.',
-            });
+            const notifyResult = (await notifyResponse.json()) as {
+              delivered?: boolean;
+              skipped?: boolean;
+              reason?: string;
+              error?: string;
+              result?: { recipientEmail?: string };
+            };
+
+            if (notifyResponse.ok && notifyResult.delivered) {
+              setEmailNotification({
+                state: 'sent',
+                message: `Gmail alert delivered to ${
+                  notifyResult.result?.recipientEmail || PROFILE.email
+                }.`,
+              });
+            } else if (notifyResponse.ok && notifyResult.skipped) {
+              setEmailNotification({
+                state: 'skipped',
+                message:
+                  notifyResult.reason ||
+                  'Saved in Firestore. Admin email notifications are not configured yet.',
+              });
+            } else {
+              setEmailNotification({
+                state: 'error',
+                message:
+                  notifyResult.error ||
+                  'Inquiry saved in Firestore, but Gmail notification delivery failed.',
+              });
+            }
           }
         } catch {
           setEmailNotification({
